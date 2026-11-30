@@ -352,6 +352,13 @@ CLI/core は静的なカスタム要素を出力する。
 
 ### コードフェンスの表示指定（React）
 
+任意の peer dependency `shiki` を導入すると、Bash、Blade、C、C++、C#、CSS、
+Dockerfile、Go、GraphQL、HTML、INI、Java、JavaScript、JSON、JSX、Makefile、
+Markdown、Nginx、PHP、PowerShell、Python、Ruby、Rust、SQL、TOML、TSX、
+TypeScript、XML、YAML のコードフェンスに色が付く。`js`、`ts`、`py`、`sh`、
+`yml`、`docker`、`cs`、`ps1` など、Shiki の文法が登録する別名も使える。
+未対応の言語はプレーンなコードとして表示する。diff は専用の表示処理を使う。
+
 ````text
 ```ts:legacy.ts title="Example.ts" lines highlight="1-3,5"
 const example = 1;
