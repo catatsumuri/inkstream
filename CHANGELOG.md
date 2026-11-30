@@ -16,6 +16,12 @@ for patch updates only, rather than a commit SHA.
 
 ## Unreleased
 
+## 1.1.0
+
+- Add React code highlighting for INI, TOML, XML, Dockerfile, Nginx, Go, Rust,
+  Java, C, C++, C#, Ruby, PowerShell, Makefile, and GraphQL, including their
+  Shiki grammar aliases. Existing diff rendering is unchanged.
+
 ## 1.0.3
 
 - Fix: resize HTML embeds to their content instead of using a fixed 500px height,

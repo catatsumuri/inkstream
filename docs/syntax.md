@@ -385,6 +385,13 @@ These are the implemented behaviors, not a promise of all Mintlify props.
 
 ### Code-fence presentation (React)
 
+With the optional `shiki` peer installed, code fences support highlighting for
+Bash, Blade, C, C++, C#, CSS, Dockerfile, Go, GraphQL, HTML, INI, Java,
+JavaScript, JSON, JSX, Makefile, Markdown, Nginx, PHP, PowerShell, Python,
+Ruby, Rust, SQL, TOML, TSX, TypeScript, XML, and YAML. Shiki grammar aliases
+such as `js`, `ts`, `py`, `sh`, `yml`, `docker`, `cs`, and `ps1` also work.
+Unknown languages render as plain code. Diff fences use their own renderer.
+
 ````text
 ```ts:legacy.ts title="Example.ts" lines highlight="1-3,5"
 const example = 1;
