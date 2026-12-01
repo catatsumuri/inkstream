@@ -111,6 +111,7 @@ export function createInkstreamRemarkPlugins(
         remarkDirective,
         remarkRestoreTimeText,
         remarkZennDirective,
+        [remarkZennEmbeds, { tweetsOnly: true }],
         remarkLinkifyToCard,
         remarkGithubAlerts,
         mintlifyTags,

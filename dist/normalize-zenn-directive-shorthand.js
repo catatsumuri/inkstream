@@ -1,3 +1,4 @@
+import { resolveZennEmbed } from './zenn-embeds.js';
 import { transformOutsideCode } from './transform-outside-code.js';
 const ZENN_MESSAGE_VARIANTS = ['alert', 'note', 'tip', 'info', 'check'];
 const MESSAGE_VARIANT_PATTERN = ZENN_MESSAGE_VARIANTS.join('|');
@@ -25,6 +26,9 @@ export function normalizeZennDirectiveShorthand(markdown, preserveEmbeds = false
     return transformOutsideCode(markdown, (segment) => segment
         .replace(MESSAGE_SHORTHAND_RE, '$1message{.$2}')
         .replace(DETAILS_SHORTHAND_RE, '$1details[$2]')
-        .replace(EMBED_SHORTHAND_RE, (match, url) => preserveEmbeds ? match : url));
+        .replace(EMBED_SHORTHAND_RE, (match, url) => preserveEmbeds ||
+        (match.startsWith('@[card]') && resolveZennEmbed('tweet', url))
+        ? match
+        : url));
 }
 //# sourceMappingURL=normalize-zenn-directive-shorthand.js.map

@@ -16,6 +16,11 @@ for patch updates only, rather than a commit SHA.
 
 ## Unreleased
 
+## 1.1.1
+
+- Fix: embed standalone X and Twitter post URLs and explicit tweet directives
+  in the default syntax profile. Explicit X link cards remain available.
+
 ## 1.1.0
 
 - Add React code highlighting for INI, TOML, XML, Dockerfile, Nginx, Go, Rust,

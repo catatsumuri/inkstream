@@ -104,12 +104,16 @@ export function resolveZennEmbed(
 }
 
 /** Handle explicit Zenn embeds before the generic standalone-link transform. */
-export function remarkZennEmbeds() {
+export function remarkZennEmbeds({ tweetsOnly = false } = {}) {
     return (tree: Root, file: { value: unknown }): void => {
         function visit(parent: Parent): void {
             for (let i = 0; i < parent.children.length; i++) {
                 const node = parent.children[i] as RootContent;
-                if (node.type === 'text' && node.value.includes('\n')) {
+                if (
+                    !tweetsOnly &&
+                    node.type === 'text' &&
+                    node.value.includes('\n')
+                ) {
                     const pieces: RootContent[] = [];
                     for (const [index, value] of node.value
                         .split('\n')
@@ -122,6 +126,7 @@ export function remarkZennEmbeds() {
                     continue;
                 }
                 if (
+                    !tweetsOnly &&
                     node.type === 'html' &&
                     /^<!--[\s\S]*-->$/.test(node.value.trim())
                 ) {
@@ -129,6 +134,7 @@ export function remarkZennEmbeds() {
                     continue;
                 }
                 if (
+                    !tweetsOnly &&
                     node.type === 'html' &&
                     /^<br\s*\/?\s*>$/i.test(node.value.trim())
                 ) {
@@ -149,6 +155,13 @@ export function remarkZennEmbeds() {
                         );
                     const type = explicit?.[1] ?? (tweet ? 'tweet' : undefined);
                     const value = explicit?.[2] ?? raw;
+                    if (
+                        tweetsOnly &&
+                        type !== 'tweet' &&
+                        !(type === 'card' && resolveZennEmbed('tweet', value))
+                    ) {
+                        continue;
+                    }
                     if (type === 'card' || type === 'github') {
                         try {
                             const target = new URL(value);

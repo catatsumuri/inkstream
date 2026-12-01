@@ -62,6 +62,17 @@ for (const [type, value] of [
     });
 }
 
+test('standalone X posts render as embeds in both rich profiles', () => {
+    const post = 'https://x.com/gguworld/status/2127494232789147684';
+
+    for (const syntax of ['all', 'zenn'] as const) {
+        assert.match(render(post, syntax), /<iframe[^>]+id=2127494232789147684/);
+        assert.doesNotMatch(render(`See ${post}`, syntax), /<iframe/);
+        assert.match(render(`@[card](${post})`, syntax), /ink-link-card/);
+    }
+    assert.doesNotMatch(render(post, 'basic'), /<iframe/);
+});
+
 test('provider validation rejects untrusted iframe origins and credentials', () => {
     for (const value of [
         'javascript:alert(1)',

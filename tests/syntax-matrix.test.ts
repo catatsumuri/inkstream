@@ -213,7 +213,7 @@ test('supported: Zenn image size is encoded into the URL', async () => {
     assert.equal(html, '<p><img src="/x.png?__markdown_width=250" alt="a"></p>');
 });
 
-test('supported: Zenn @[card] becomes a link card; other embeds are literal', async () => {
+test('supported: Zenn cards and tweets render in the default profile', async () => {
     const card = await render('@[card](https://example.com)');
     const youtube = await render('@[youtube](abc)');
     const tweet = await render('@[tweet](https://x.com/a/status/1)');
@@ -221,7 +221,7 @@ test('supported: Zenn @[card] becomes a link card; other embeds are literal', as
     assert.match(card.html, /^<linkcard url="https:\/\/example.com"/);
     // No embed element: they fall through as an ordinary markdown link.
     assert.equal(youtube.html, '<p>@<a href="abc">youtube</a></p>');
-    assert.doesNotMatch(tweet.html, /linkcard|embed/);
+    assert.match(tweet.html, /<iframe src="https:\/\/platform.twitter.com\/embed\/Tweet.html\?id=1"/);
 });
 
 test('supported: standalone YouTube URL becomes an embed', async () => {
