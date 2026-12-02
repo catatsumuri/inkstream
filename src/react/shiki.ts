@@ -38,6 +38,7 @@ const SHIKI_LANGUAGES = [
     'toml',
     'tsx',
     'typescript',
+    'vue',
     'xml',
     'yaml',
 ] as const;

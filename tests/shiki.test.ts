@@ -22,6 +22,7 @@ test('common configuration and programming languages produce themed tokens', asy
         ['makefile', 'build:\n\tnpm run build'],
         ['graphql', 'query { user(id: "1") { name } }'],
         ['typescript', 'const value: number = 42;'],
+        ['vue', '<script setup lang="ts">\nconst value: number = 42;\n</script>\n<template><p v-if="value">{{ value }}</p></template>'],
     ];
     for (const [language, source] of samples) {
         const lines = tokenizeLines(highlighter, source, language);

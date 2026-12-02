@@ -16,6 +16,10 @@ for patch updates only, rather than a commit SHA.
 
 ## Unreleased
 
+## 1.1.2
+
+- Fix: highlight Vue code fences in the React renderer.
+
 ## 1.1.1
 
 - Fix: embed standalone X and Twitter post URLs and explicit tweet directives
